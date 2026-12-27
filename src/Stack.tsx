@@ -21,11 +21,11 @@ const layers = [
     name: 'Data',
     title: 'Device storage',
     text: 'In a refrigerated container, a Raspberry Pi keeps sensor readings locally until the mobile connection returns.',
-    link: 'Disconnect a device',
+    link: 'Explore the device',
     story: 'sensors',
   },
 ] as const
-export type Story = (typeof layers)[number]['story']
+export type Story = (typeof layers)[number]['story'] | 'payments' | 'loans'
 
 const range = (count: number) => Array.from({ length: count }, (_, i) => i)
 const plane = 'matrix(1 .5 -1 .5 0 0)'

@@ -31,8 +31,7 @@
   z-index: 2;
   background: var(--paper);
 }
-.studio-bar button,
-.sensor-stage button {
+.studio-bar button {
   border: 1px solid var(--line);
   border-radius: 50%;
   width: 36px;
@@ -60,9 +59,6 @@
 .studio-intro p {
   font-size: 16px;
   line-height: 1.6;
-}
-.studio-intro .more {
-  margin-top: 15px;
 }
 .studio-intro small {
   display: block;
@@ -320,56 +316,6 @@
 .skip-race:disabled {
   visibility: hidden;
 }
-.sensor-stage {
-  background: radial-gradient(ellipse at 90% 20%, #236c6b, #092e37);
-  display: grid;
-  gap: 16px;
-}
-.sensor-stage .mono {
-  color: #bcf8ed;
-  font-size: 11px;
-}
-.sensor-stage button {
-  border-color: #8fd0c9;
-  width: 32px;
-  height: 32px;
-}
-.temperature {
-  width: 44%;
-}
-.temperature small {
-  color: #d2fcf8;
-}
-.temperature strong {
-  display: block;
-  font-size: clamp(32px, 4vw, 54px);
-  letter-spacing: -0.06em;
-  font-weight: 530;
-}
-.temperature svg {
-  width: 100%;
-}
-.board {
-  width: 48%;
-  filter: drop-shadow(0 8px 10px #01282a66);
-}
-.slider {
-  display: grid;
-  font-size: 13px;
-  font-weight: 540;
-  gap: 5px;
-  flex: 1;
-}
-.slider input {
-  width: 90%;
-  margin: 0;
-  min-width: 95px;
-  accent-color: #008473;
-  cursor: pointer;
-}
-.sensor-stage + .console .btn {
-  background: #00675d;
-}
 @media (max-width: 860px) {
   .studio {
     width: min(550px, 95vw);
@@ -399,14 +345,11 @@
     margin: 0;
     line-height: 1.5;
   }
-  .studio-intro .more,
   .studio-intro small {
     order: 2;
     margin: 0;
   }
-  .studio-intro .choices {
-    order: 0;
-  }
+
   .simulation {
     order: 1;
   }
@@ -459,8 +402,7 @@
     font-size: 16px;
   }
   .payload small,
-  .payload .mono,
-  .sensor-stage .mono {
+  .payload .mono {
     font-size: 10px;
   }
   .choices button {
@@ -492,9 +434,7 @@
   .flow small {
     font-size: 10px;
   }
-  .slider {
-    font-size: 11px;
-  }
+
   .controls {
     gap: 6px;
   }
@@ -511,9 +451,7 @@
   .choices button {
     flex: 1;
   }
-  .slider input {
-    width: 100%;
-  }
+
   .phone {
     width: 105px;
   }
@@ -564,17 +502,6 @@
   right: calc(50% + 26px);
   top: 19px;
   z-index: 1;
-}
-.telemetry .flow .blocked:before {
-  display: none;
-}
-.telemetry.connected .done:not(:last-child):after {
-  background: linear-gradient(90deg, #92dfcd, #00a27a 45%, #d0f5de 49%, #009779 53%, #92dfcd);
-  background-size: 200%;
-  animation: send 1.6s linear infinite;
-}
-.telemetry.connected .done:nth-child(2):after {
-  animation-delay: 0.65s;
 }
 @media (max-width: 500px) {
   .sending:before {

@@ -1,4 +1,10 @@
 const paths = {
+  camera: 'M3 6h12v12H3zM15 10l6-3v10l-6-3',
+  reset: 'M3 10a9 9 0 1 1 2 8M3 4v6h6',
+  cube: 'm12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10',
+  cash: 'M2 5h20v14H2zM5 9v6m14-6v6m-4-3a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z',
+  form: 'M5 2h10l4 4v16H5zM14 2v6h5M9 12h6m-6 4h4',
+  back: 'M19 12H5m6-6-6 6 6 6',
   next: 'M5 12H19M13 6l6 6-6 6',
   down: 'M12 4v16m-6-6 6 6 6-6',
   up: 'M12 20V4m-6 6 6-6 6 6',

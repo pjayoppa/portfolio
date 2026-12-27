@@ -11,7 +11,13 @@ export async function verifyExample(changed: boolean) {
   return crypto.subtle.verify('HMAC', key, signature, received)
 }
 type Reading = { id: number; value: number }
-type Device = { local: Reading; cloud: Reading; history: Reading[]; online: boolean; pending: Reading[] }
+type Device = {
+  local: Reading
+  cloud: Reading
+  history: Reading[]
+  online: boolean
+  pending: Reading[]
+}
 const first = { id: 0, value: 3.8 }
 export const initialDevice: Device = {
   local: first,
@@ -32,4 +38,29 @@ export function sample(d: Device, value: number, online = d.online): Device {
     pending: queue.slice(sent),
     cloud: queue[sent - 1] ?? d.cloud,
   }
+}
+
+// One demo transfer can generate two attempts with the same request ID.
+// This is an in-memory model, not a concurrency control mechanism.
+export type Entry = { requestId: string; amount: number }
+export function postCashIn(ledger: Entry[], request: Entry, protectedMode: boolean) {
+  if (protectedMode && ledger.some((entry) => entry.requestId === request.requestId)) {
+    return { ledger, rejected: true }
+  }
+  return { ledger: [...ledger, request], rejected: false }
+}
+
+export type LoanCase = 'complete' | 'incomplete' | 'unavailable'
+export function loanRoute(scenario: LoanCase) {
+  const checks = [
+    'Application received',
+    'Required details verified',
+    'Application saved',
+    'Sent for review',
+  ]
+  if (scenario === 'incomplete')
+    return { steps: [checks[0], 'Missing employment details'], blocked: true }
+  if (scenario === 'unavailable')
+    return { steps: [...checks.slice(0, 3), 'Awaiting the banking service'], blocked: true }
+  return { steps: checks, blocked: false }
 }

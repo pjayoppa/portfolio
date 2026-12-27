@@ -1,0 +1,295 @@
+.studio-intro .bank-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+}
+.studio-intro .bank-tabs button {
+  white-space: nowrap;
+  padding: 11px 5px;
+}
+.contribution {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--blue);
+}
+.contribution summary {
+  font-weight: 580;
+  justify-content: space-between;
+}
+.contribution p {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.simulation .payment-stage,
+.simulation .loan-stage {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 24px;
+  background:
+    radial-gradient(ellipse at 85% 130%, #7ae2ff65, transparent 65%),
+    radial-gradient(#dceaff23 0.9px, transparent 1px) 0 0 / 17px 17px,
+    linear-gradient(125deg, #122c93, #1c4ef0 65%, #2463e7);
+}
+.phone.cash-phone {
+  width: 162px;
+  padding: 10px 11px 7px;
+}
+.cash-phone label {
+  display: block;
+  font-size: 11px;
+  color: #50617c;
+}
+.cash-phone label span {
+  display: flex;
+  padding: 8px 6px;
+  background: #eef3ff;
+  margin-top: 4px;
+  border-radius: 6px;
+  font-size: 17px;
+  color: var(--ink);
+  font-weight: 620;
+}
+.cash-phone input {
+  border: 0;
+  min-width: 0;
+  width: 100%;
+  padding: 0 0 0 3px;
+  background: transparent;
+}
+.cash-phone input:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.phone.cash-phone .btn {
+  width: 100%;
+  font-size: 13px;
+  min-height: 39px;
+  margin: 12px 0 14px;
+  padding: 0;
+  border-radius: 7px;
+}
+.receipt {
+  min-width: 34%;
+  font-variant-numeric: tabular-nums;
+}
+.receipt .mono {
+  font-size: 10px;
+  color: #e6edff;
+}
+.receipt strong {
+  display: block;
+  font-size: clamp(25px, 2.8vw, 37px);
+  font-weight: 560;
+  letter-spacing: -0.055em;
+  margin: 3px 0 12px;
+}
+.receipt > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-top: 1px solid #fff4;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.receipt small {
+  display: block;
+  font: 10px var(--mono);
+  margin-bottom: 2px;
+  color: #dce6ff;
+}
+.receipt b {
+  font-weight: 600;
+}
+.receipt svg {
+  border-radius: 50%;
+  padding: 3px;
+  box-sizing: content-box;
+  background: #ffffff2b;
+}
+.receipt .paid svg {
+  background: #87ffe1;
+  color: #064c44;
+}
+.receipt .denied svg {
+  background: #ffe1ab;
+  color: #871508;
+}
+.receipt .denied b {
+  color: #ffecbf;
+}
+.guard {
+  margin-bottom: 11px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.guard button {
+  font-size: 13px;
+  font-weight: 540;
+  gap: 6px;
+  padding-block: 6px;
+}
+.guard [role='switch'] span {
+  display: block;
+  width: 30px;
+  height: 18px;
+  border-radius: 12px;
+  background: #7586a1;
+  padding: 3px;
+}
+.guard [role='switch'] span:after {
+  content: '';
+  background: white;
+  display: block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+.guard [aria-checked='true'] span {
+  background: var(--blue);
+}
+.guard [aria-checked='true'] span:after {
+  transform: translateX(12px);
+}
+.payment .actions-bank {
+  flex-direction: row;
+}
+.actions-bank button,
+.loan-options button {
+  flex: 1;
+}
+.application {
+  width: min(295px, 90%);
+  background: #fff;
+  padding: 16px 20px;
+  color: var(--ink);
+  border-radius: 12px;
+  box-shadow: 0 15px 22px #0a124638;
+  font-size: 13px;
+}
+.application .mono,
+.application svg {
+  font-size: 10px;
+  color: #1b48de;
+}
+.application strong {
+  display: block;
+  font-size: 28px;
+  letter-spacing: -0.05em;
+  margin-bottom: 10px;
+}
+.application .row:not(:first-child) {
+  border-top: 1px solid var(--line);
+  padding: 6px 0;
+  color: var(--muted);
+}
+.application b {
+  font-weight: 570;
+  color: var(--ink);
+}
+.application b.missing {
+  color: #ae4505;
+}
+.application > div:last-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 550;
+  background: #e6faf4;
+  color: #066350;
+  border-radius: 6px;
+}
+.application i {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.application > div.stopped:last-child {
+  color: #9d4107;
+  background: #fff2df;
+}
+.console .loan-options,
+.submit-loan.btn {
+  width: 100%;
+}
+.loan-options {
+  margin-bottom: 12px;
+}
+.console .loan-options button {
+  padding-inline: 3px;
+}
+@media (max-width: 860px) {
+  .contribution {
+    order: 3;
+    margin-top: 0;
+  }
+  .studio-body .bank-tabs {
+    order: -2;
+  }
+}
+@media (max-width: 500px) {
+  .simulation .payment-stage {
+    gap: 14px;
+  }
+  .phone.cash-phone {
+    width: 130px;
+    padding: 7px;
+  }
+  .receipt {
+    min-width: 37%;
+  }
+  .receipt strong {
+    font-size: 23px;
+    margin-bottom: 6px;
+  }
+  .receipt > div {
+    font-size: 12px;
+    gap: 6px;
+    padding-block: 6px;
+  }
+  .receipt small {
+    font-size: 9px;
+  }
+  .phone.cash-phone .btn {
+    margin: 9px 0;
+  }
+  .guard button {
+    font-size: 12px;
+  }
+  .application {
+    padding: 12px 16px;
+  }
+  .actions-bank button {
+    white-space: nowrap;
+  }
+}
+@media (max-width: 370px) {
+  .simulation .payment-stage {
+    gap: 10px;
+    padding-inline: 8px;
+  }
+  .receipt strong {
+    font-size: 19px;
+  }
+  .receipt > div {
+    font-size: 11px;
+  }
+  .receipt .mono {
+    font-size: 9px;
+  }
+  .phone.cash-phone {
+    width: 115px;
+  }
+  .guard button {
+    font-size: 11px;
+  }
+  .loan-options button {
+    font-size: 11px;
+  }
+}

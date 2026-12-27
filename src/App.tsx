@@ -29,7 +29,7 @@ const roles = [
     intro:
       'I worked on embedded software, customer-facing web applications and reporting systems for three clients.',
     points: [
-      'Cool Innovation Japan — Built a monitoring system and web portal for refrigerated containers deployed in Japan, Thailand and the Philippines.',
+      'Cool Innovation Japan — I built the monitoring devices, cloud API and web portal for refrigerated containers. We delivered 20 devices across Japan, Thailand and the Philippines.',
       'Clark Electric — Updated billing logic and SQL Server Reporting Services reports to improve the accuracy of printed bills.',
       'Valenzuela City Government — Improved map loading and tax report exports in the iGIS web app, then trained more than 20 city employees.',
     ],
@@ -238,8 +238,8 @@ export default function App() {
               Engineer<span>.</span>
             </h1>
             <p>
-              I’m PJ Abante. I build secure .NET APIs for mobile banking and IoT systems for refrigerated
-              cargo.
+              I’m PJ Abante. I build secure .NET APIs for mobile banking and IoT systems for
+              refrigerated cargo.
             </p>
             <div className="row actions">
               <a className="btn" href="#work">
@@ -258,7 +258,7 @@ export default function App() {
             <button
               className="feature"
               aria-label="Run the banking demo"
-              onClick={() => setStory('security')}
+              onClick={() => setStory('payments')}
               aria-haspopup="dialog"
             >
               <div className="cover financial">
@@ -270,10 +270,10 @@ export default function App() {
               </div>
               <div className="caption">
                 <span className="mono">RCBC · C# / .NET / SQL Server</span>
-                <h3>Inside a banking request</h3>
+                <h3>What if you tap twice?</h3>
                 <p>
-                  Test a signed request, then compare dashboard load times. I reworked the API calls to
-                  cut the wait from 10 seconds to 1–2.
+                  Try a duplicate cash-in, trace a loan application, test a signed request or race
+                  the old and new card dashboards.
                 </p>
                 <span className="try row">
                   Run the banking demo <Icon name="next" size={18} />
@@ -297,8 +297,8 @@ export default function App() {
                 <span className="mono">Cool Innovation · Python / Raspberry Pi</span>
                 <h3>Cold storage, on the move</h3>
                 <p>
-                  Disconnect a container from the network. Watch the Pi store readings locally and sync
-                  them to the cloud when LTE returns.
+                  I soldered and assembled the monitoring hardware, programmed the Raspberry Pi and
+                  built the API that stored readings in Azure.
                 </p>
                 <span className="try row">
                   Run the IoT demo <Icon name="next" size={18} />
@@ -318,9 +318,9 @@ export default function App() {
               <Icon name="plus" />
             </summary>
             <p>
-              I built a Flutter app to inspect a Raspberry Pi remotely. It connects over SSH, runs Python
-              scripts for CPU, memory, temperature and uptime, and lets me inspect sensor readings and
-              MySQL logs from a phone.
+              I built a Flutter app to inspect a Raspberry Pi remotely. It connects over SSH, runs
+              Python scripts for CPU, memory, temperature and uptime, and lets me inspect sensor
+              readings and MySQL logs from a phone.
             </p>
           </details>
         </section>
@@ -333,9 +333,10 @@ export default function App() {
               development, I’ve worked on everything from city tax maps to banking APIs.
             </p>
             <p>
-              One of my first big lessons came from refrigerated containers. A device still had to record
-              what happened when the network dropped. Today I bring that same question to banking
-              software: what should the system do when something goes wrong?
+              One of my first big lessons came from refrigerated containers. A device still had to
+              record what happened when the network dropped. At RCBC, I ask a similar question. If a
+              payment goes through but the app times out, what happens when the customer tries
+              again?
             </p>
             <dl>
               {skills.map(([name, list]) => (

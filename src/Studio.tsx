@@ -1,30 +1,12 @@
-import { verifyExample, initialDevice, sample } from './simulation'
+import { verifyExample } from './simulation'
 import { useEffect, useRef, useState } from 'react'
-import Icon, { type SymbolName } from './Icon'
+import Icon from './Icon'
+import Flow from './Flow'
+import { CashIn, Loans } from './BankStories'
+import ColdChain from './ColdChain'
 import type { Story } from './Stack'
 import './studio.css'
 
-type Step = { icon: SymbolName; title: string; status: string }
-function Flow({ steps, index, blocked = false }: { steps: Step[]; index: number; blocked?: boolean }) {
-  return (
-    <ol className="flow" aria-label="Data flow">
-      {steps.map(({ icon, title, status }, i) => (
-        <li
-          key={title}
-          className={
-            i === index && blocked ? 'blocked' : i < index ? 'done' : i === index ? 'active' : ''
-          }
-        >
-          <span>
-            <Icon name={i === index && blocked ? 'close' : icon} size={21} />
-          </span>
-          <b>{title}</b>
-          <small>{status}</small>
-        </li>
-      ))}
-    </ol>
-  )
-}
 function Phone({
   ready,
   children,
@@ -259,205 +241,37 @@ function Performance() {
   )
 }
 
-function Board() {
-  return (
-    <svg className="board" viewBox="0 0 220 150" aria-label="Illustrated Raspberry Pi" role="img">
-      <rect x="3" y="8" width="200" height="140" rx="10" fill="#063834" />
-      <rect
-        x="3"
-        y="3"
-        width="200"
-        height="140"
-        rx="10"
-        fill="#137a65"
-        stroke="#61b297"
-        strokeWidth="2"
-      />
-      <g stroke="#65bf99" strokeWidth=".8" fill="none" opacity=".65">
-        {Array.from({ length: 12 }, (_, i) => (
-          <path key={i} d={`M${i * 5 + 36} 21v19l16 16v22l-12 12v19h61l12 -12V${121 - i * 6}h66`} />
-        ))}
-      </g>
-      {[14, 141].map((x) =>
-        [14, 132].map((y) => (
-          <circle
-            key={x + '-' + y}
-            cx={x}
-            cy={y}
-            r="5"
-            fill="#133442"
-            stroke="#f8d491"
-            strokeWidth="2"
-          />
-        )),
-      )}
-      <rect x="25" y="7" width="106" height="14" fill="#153830" />
-      {Array.from({ length: 20 }, (_, i) => (
-        <path key={i} d={`M${29 + i * 5} 9v3m0 3v3`} stroke="#ebbd67" strokeWidth="3" />
-      ))}
-      <rect x="48" y="43" width="52" height="52" rx="2" fill="#17322e" />
-      <rect x="53" y="48" width="42" height="42" fill="#cbded9" rx="2" />
-      <text x="74" y="72" textAnchor="middle" fontSize="11" fontFamily="monospace" fill="#143e41">
-        CPU
-      </text>
-      <text x="16" y="116" fontSize="10" fontFamily="monospace" fill="#defffb">
-        Raspberry Pi
-      </text>
-      {[11, 57, 103].map((y) => (
-        <g key={y}>
-          <rect x="169" y={y} width="46" height="35" rx="2" fill="#91a6aa" />
-          <rect x="168" y={y} width="45" height="31" rx="2" fill="#e3ebed" />
-          <path d={`M208 ${y + 3}v25`} stroke="#889ba9" strokeWidth="3" />
-        </g>
-      ))}
-      {[31, 63, 97].map((x) => (
-        <rect key={x} x={x} y="127" width="24" height="20" rx="2" fill="#c9d7d7" />
-      ))}
-      <path
-        d="M8 38h23m-23 6h23m-23 6h23M113 80h39m-39 9h39m-39 9h39"
-        stroke="#202e30"
-        strokeWidth="5"
-      />
-      <rect x="117" y="35" width="28" height="28" fill="#162c34" />
-      <circle cx="17" cy="86" r="4" fill="#9bff93" className="blink" />
-    </svg>
-  )
-}
-function Telemetry() {
-  const [temp, setTemp] = useState(3.8)
-  const [d, setDevice] = useState(initialDevice)
-  const [paused, setPaused] = useState(false)
-  // A drag can produce dozens of events. Log one reading when the control settles.
-  useEffect(() => {
-    if (temp === d.local.value) return
-    const timer = setTimeout(() => setDevice((prev) => sample(prev, temp)), 120)
-    return () => clearTimeout(timer)
-  }, [temp, d.local.value])
-  useEffect(() => {
-    if (paused) return
-    const timer = setInterval(() => setDevice((prev) => sample(prev, temp)), 1600)
-    return () => clearInterval(timer)
-  }, [temp, paused])
-  const { online, local, history, pending, cloud } = d
-  const syncing = online && pending.length > 0
-  return (
-    <>
-      <div className={`stage sensor-stage ${paused ? 'paused' : ''}`}>
-        <div className="row between">
-          <b className="mono">Container 020</b>
-          <button
-            aria-label={paused ? 'Resume sampling' : 'Pause sampling'}
-            onClick={() => setPaused(!paused)}
-          >
-            <Icon name={paused ? 'play' : 'pause'} size={16} />
-          </button>
-        </div>
-        <div className="row between">
-          <div className="temperature">
-            <small>Sensor reading</small>
-            <strong>{temp.toFixed(1)}°C</strong>
-            <svg
-              viewBox="0 0 240 64"
-              aria-label="Recent temperature readings in degrees Celsius"
-              role="img"
-            >
-              {[8, 32, 56].map((y) => (
-                <path key={y} d={`M0 ${y}h240`} stroke="#417a79" strokeDasharray="2 4" />
-              ))}
-              <polyline
-                fill="none"
-                stroke="#7df7d7"
-                strokeWidth="3"
-                points={history
-                  .map(({ value }, i) => [238 - (history.length - 1 - i) * 6, 56 - value * 4].join(','))
-                  .join(' ')}
-              />
-              <circle r="3" cx="237" cy={56 - local.value * 4} fill="white" />
-            </svg>
-          </div>
-          <Board />
-        </div>
-        <div className="row between mono">
-          <span>MySQL · {local.id + 1} logged</span>
-          <span>{paused ? 'Paused' : 'Sample / 1.6s'}</span>
-        </div>
-      </div>
-      <div className={`console telemetry ${online && !paused ? 'connected' : ''}`}>
-        <Flow
-          index={online ? (syncing ? 1 : 3) : 1}
-          blocked={!online}
-          steps={[
-            { icon: 'cpu', title: 'Pi storage', status: pending.length + ' queued' },
-            {
-              icon: 'signal',
-              title: 'LTE',
-              status: online ? (syncing ? 'Syncing' : 'Connected') : 'Offline',
-            },
-            {
-              icon: 'cloud',
-              title: 'Cloud',
-              status: cloud.value.toFixed(1) + '°C · #' + (cloud.id + 1),
-            },
-          ]}
-        />
-        <div className="row between controls">
-          <label className="slider">
-            Temperature · {temp.toFixed(1)}°C
-            <input
-              type="range"
-              min="0"
-              max="12"
-              step=".1"
-              value={temp}
-              onChange={(e) => {
-                const val = e.target.valueAsNumber
-                setTemp(val)
-              }}
-            />
-          </label>
-          <button
-            className="btn"
-            onClick={() => {
-              setDevice((prev) => (prev.online ? sample(prev, temp, false) : { ...prev, online: true }))
-              setPaused(false)
-            }}
-          >
-            {online ? 'Disconnect LTE' : 'Reconnect LTE'}
-          </button>
-        </div>
-        <p className="notice" role="status">
-          {paused
-            ? 'Automatic sampling paused. You can still change the sensor manually.'
-            : !online
-              ? 'The Pi keeps recording locally. Change the temperature and compare the cloud reading, then reconnect.'
-              : syncing
-                ? 'The connection is back. The oldest readings upload first while the Pi keeps recording.'
-                : local.id
-                  ? 'Cloud up to date. Disconnect LTE to test offline storage.'
-                  : 'Disconnect LTE, then change the temperature to simulate a gap in coverage.'}
-        </p>
-      </div>
-    </>
-  )
-}
 const info = {
+  payments: {
+    label: 'Cash-in',
+    title: 'Two taps. One payment.',
+    copy: 'I worked on duplicate protection for cash-in requests. Each transfer has an ID. When the same ID arrives twice, this demo rejects the second request, even if the first response never reached the phone.',
+    demo: CashIn,
+  },
+  loans: {
+    label: 'Loans',
+    title: 'Where does a loan application go?',
+    copy: 'I designed the Loans API, including its business rules, database schema and connections to core banking systems. Follow a sample application and see where it stops when something goes wrong.',
+    demo: Loans,
+  },
   security: {
+    label: 'Request security',
+    demo: Security,
     title: 'Can the API trust this request?',
     copy: 'I added HMAC validation to mobile banking APIs. Try changing the card ID after signing. The API checks the signature before any card details are returned.',
   },
   speed: {
+    label: 'Load time',
+    demo: Performance,
     title: 'A faster card dashboard',
     copy: 'I reworked the backend API calls behind the mobile credit card dashboard. Average load time fell from about 10 seconds to 1–2 seconds.',
-  },
-  sensors: {
-    title: 'When the signal drops',
-    copy: 'I built a monitoring system for refrigerated containers. A Raspberry Pi logs readings in MySQL and sends them over LTE. We delivered 20 devices across Japan (12), Thailand (5) and the Philippines (3).',
   },
 }
 export default function Studio({ initial, close }: { initial: Story; close: () => void }) {
   const [view, setView] = useState(initial)
   const ref = useRef<HTMLDialogElement>(null)
-  const bank = view !== 'sensors'
+  const bank = view !== 'sensors' ? info[view] : null
+  const Demo = bank?.demo
   useEffect(() => {
     const trigger = document.activeElement
     const dialog = ref.current!
@@ -470,7 +284,7 @@ export default function Studio({ initial, close }: { initial: Story; close: () =
   return (
     <dialog
       ref={ref}
-      className="studio"
+      className={bank ? 'studio' : 'studio cold-studio'}
       aria-labelledby="studio-title"
       onCancel={close}
       onClick={(e) => {
@@ -484,35 +298,48 @@ export default function Studio({ initial, close }: { initial: Story; close: () =
             <Icon name="close" />
           </button>
         </div>
-        <div className="studio-body">
-          <div className="studio-intro">
-            {bank && (
-              <div className="choices row" role="group" aria-label="Banking demo">
-                <button aria-pressed={view === 'security'} onClick={() => setView('security')}>
-                  Request security
-                </button>
-                <button aria-pressed={view === 'speed'} onClick={() => setView('speed')}>
-                  Load time
-                </button>
+        {bank && Demo ? (
+          <div className="studio-body">
+            <div className="studio-intro">
+              <div className="choices bank-tabs" role="group" aria-label="Banking demo">
+                {(Object.keys(info) as (keyof typeof info)[]).map((key) => (
+                  <button
+                    key={key}
+                    aria-pressed={view === key}
+                    onClick={() => {
+                      setView(key)
+                      ref.current?.scrollTo({ top: 0 })
+                    }}
+                  >
+                    {info[key].label}
+                  </button>
+                ))}
               </div>
-            )}
-            <h2 id="studio-title">{info[view].title}</h2>
-            <p>{info[view].copy}</p>
-            {!bank && (
-              <p className="more">
-                The system also tracked GPS and motion, sent SMS alerts through SIM7600 modules and ran
-                device diagnostics.
-              </p>
-            )}
-            <small>
-              {view === 'security' ? 'This demo uses a temporary key in your browser. ' : ''}Illustrative
-              flow with sample data. No production systems or customer information are used.
-            </small>
+              <h2 id="studio-title">{bank.title}</h2>
+              <p>{bank.copy}</p>
+              <small>
+                {view === 'security' ? 'This demo uses a temporary key in your browser. ' : ''}
+                Simulation with fictional data. The flow is illustrative and runs entirely in your
+                browser.
+              </small>
+              <details className="contribution">
+                <summary>
+                  My role at RCBC <Icon name="plus" size={16} />
+                </summary>
+                <p>
+                  I design APIs and database schemas, estimate work and write API documentation. I
+                  review code, mentor junior developers, deploy to UAT and production, and
+                  investigate incidents.
+                </p>
+              </details>
+            </div>
+            <div className="simulation">
+              <Demo />
+            </div>
           </div>
-          <div className="simulation">
-            {view === 'security' ? <Security /> : view === 'speed' ? <Performance /> : <Telemetry />}
-          </div>
-        </div>
+        ) : (
+          <ColdChain />
+        )}
       </div>
     </dialog>
   )
