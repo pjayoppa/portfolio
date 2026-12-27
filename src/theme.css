@@ -1,0 +1,400 @@
+/* Shared dark surfaces. The interactive artwork keeps its own status colors. */
+:root[data-theme='violet'] {
+  color-scheme: dark;
+  --paper: #0e0b19;
+  --surface: #191528;
+  --raised: #251f39;
+  --ink: #f7f5ff;
+  --muted: #bbb6cf;
+  --accent: #b79aff;
+  --primary: #7641e8;
+  --primary-hover: #6634cc;
+  --line: #353049;
+  --outline: #51466e;
+  --tint: #2c2149;
+  --ice: #e3d9ff;
+  --ok: #7ae6c3;
+  --warn: #ffbf87;
+  --ok-bg: #123838;
+  --warn-bg: #432b28;
+  accent-color: var(--accent);
+
+  ::selection {
+    background: #6641af;
+  }
+  :focus-visible {
+    outline-color: #cbb1ff;
+  }
+
+  /* Header and opening */
+  header {
+    background: #100c1bed;
+    border-color: #34294b;
+  }
+  nav a,
+  .topbar .socials a,
+  .location {
+    color: #cbc5dc;
+  }
+  nav a:hover,
+  nav a[aria-current],
+  .topbar .socials a:hover {
+    color: var(--accent);
+  }
+  .brand-mark {
+    background: linear-gradient(145deg, #dbbaff, #8852ff);
+  }
+  .theme-toggle {
+    background: #241b39;
+    border-color: #493b67;
+    color: #ddcfff;
+  }
+  .theme-toggle:hover {
+    background: #372656;
+    border-color: var(--accent);
+  }
+  .location i {
+    background: var(--outline);
+  }
+  .beacon {
+    background: #56e0bc;
+    box-shadow:
+      0 0 0 4px #56e0bc1a,
+      0 0 14px #56e0bc45;
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 -20% -10%;
+    background: radial-gradient(ellipse at 68% 33%, #522d9d35, transparent 49%);
+    pointer-events: none;
+  }
+  h1 span {
+    color: #a478ff;
+  }
+  .actions .btn:first-child {
+    background: linear-gradient(118deg, #7c43ec, #6431cf);
+    box-shadow:
+      inset 0 1px #c9aaff60,
+      0 6px 28px #692bf32c;
+  }
+  .actions .btn:first-child:hover {
+    background: var(--primary-hover);
+  }
+  .btn.outline {
+    background: #211a33;
+    border-color: var(--outline);
+  }
+  .btn.outline:hover {
+    background: #312546;
+    border-color: #8567c2;
+  }
+
+  /* Interactive schematic */
+  .stack {
+    --chip-metal-0: #423673;
+    --chip-metal-1: #a293cf;
+    --chip-metal-2: #6857ad;
+    --chip-metal-3: #403567;
+    --chip-metal-4: #c2b5f7;
+    --chip-metal-5: #655197;
+    --chip-metal-6: #40306e;
+    --chip-metal-7: #a997eb;
+    --chip-white-0: #4e407e;
+    --chip-white-1: #8174bc;
+    --chip-white-2: #514381;
+    --chip-white-3: #302559;
+    --chip-base-0: #362b61;
+    --chip-base-1: #7667af;
+    --chip-base-2: #42376b;
+    --chip-base-3: #5a498a;
+    --chip-dark-0: #120e29;
+    --chip-dark-1: #493675;
+    --chip-dark-2: #2d2251;
+    --chip-dark-3: #18102b;
+    --chip-dark-4: #38245e;
+    --chip-blue-0: #39209b;
+    --chip-blue-1: #7947ff;
+    --chip-blue-2: #b788ff;
+    --chip-blue-3: #6036d3;
+    --chip-blue-4: #311178;
+    --chip-glass-0: #6532fd;
+    --chip-glass-1: #c996ff;
+    --chip-glass-2: #833bff;
+    --chip-glass-3: #4624dc;
+    --chip-glass-4: #bd7bff;
+    --chip-face-0: #ebdcff;
+    --chip-face-1: #b185ff;
+    --chip-face-2: #813fff;
+    --chip-face-3: #5225c9;
+    --chip-grid: #635893;
+    --chip-wire: #7960bf;
+    --chip-signal: #e2ceff;
+    --chip-via: #b395fe;
+    --chip-trace: #c8bdf1;
+    --chip-glow: #b271ff;
+    --chip-shade: #300f80;
+    --chip-stroke: #cdadff;
+    --chip-beam: #f5ceff;
+  }
+  .stack:before {
+    background: radial-gradient(ellipse at 51% 52%, #813fff55, #692bec14 49%, transparent 72%);
+  }
+  .stack:after {
+    background-image: radial-gradient(#59477d 0.8px, transparent 1px);
+  }
+  .lit {
+    filter: drop-shadow(0 0 11px #ac76ffcc);
+  }
+  .pin,
+  .motion,
+  .annotation {
+    color: var(--ice);
+    border-color: #57477b;
+    background: #211934f5;
+    box-shadow: 0 4px 15px #08041144;
+  }
+  .pin:hover,
+  .pin[aria-expanded='true'],
+  .motion:hover {
+    color: white;
+    border-color: var(--accent);
+    background: #382956;
+  }
+  .annotation {
+    background: var(--surface);
+    box-shadow: 0 15px 52px #070310a8;
+  }
+
+  /* Portfolio cards, timeline and contact */
+  .feature,
+  .independent {
+    border-color: var(--line);
+  }
+  .feature:hover,
+  .feature:focus-visible {
+    border-color: #8263c0;
+    box-shadow: 0 14px 45px #05021275;
+  }
+  .financial {
+    background: radial-gradient(ellipse at 58% 100%, #946fff, #5431c4 56%, #271758);
+  }
+  .financial > svg {
+    filter: hue-rotate(33deg);
+  }
+  .cargo {
+    background: radial-gradient(ellipse at 58% 90%, #337479, #19384c 62%, #182039);
+    color: #baefe8;
+  }
+  .cargo:before {
+    filter: none;
+    opacity: 0.28;
+  }
+  .launch {
+    background: #120f21b5;
+    color: white;
+    border: 1px solid #ffffff45;
+  }
+  .caption .mono,
+  .independent .mono,
+  .job .mono {
+    color: var(--muted);
+  }
+  .appIcon,
+  .honor {
+    background: var(--tint);
+    color: #cbafff;
+  }
+  footer {
+    background: #100c1e;
+    border-top: 1px solid var(--line);
+  }
+  footer h2 span,
+  .bottom a:hover,
+  footer button:hover {
+    color: var(--accent);
+  }
+  .invitation p {
+    color: var(--muted);
+  }
+  .address a {
+    border-color: var(--accent);
+  }
+  .bottom {
+    border-color: var(--line);
+  }
+  .bottom a,
+  .bottom small {
+    color: var(--ice);
+  }
+
+  /* Shared simulation shell and bank controls */
+  .studio {
+    box-shadow:
+      0 30px 100px #04020dbf,
+      0 0 0 1px var(--line);
+  }
+  .studio::backdrop {
+    background: #05030ece;
+  }
+  .studio-bar button:hover {
+    background: var(--raised);
+  }
+  .studio-bar .mono,
+  .studio-intro small {
+    color: var(--muted);
+  }
+  .choices {
+    background: #211c32;
+    border: 1px solid var(--line);
+  }
+  .choices button {
+    color: var(--muted);
+  }
+  .choices button:hover {
+    color: var(--ink);
+  }
+  .choices [aria-pressed='true'] {
+    background: #423161;
+    color: #efe5ff;
+    box-shadow:
+      0 1px 4px #0d061657,
+      inset 0 0 0 1px #705495;
+  }
+  .simulation .stage {
+    background:
+      radial-gradient(ellipse at 77% 125%, #ba83ff69, transparent 70%),
+      radial-gradient(#eae2ff23 0.9px, transparent 1px) 0 0 / 17px 17px,
+      linear-gradient(120deg, #2d1769, #6035ca 65%, #431797);
+  }
+  .phone,
+  .application {
+    background: #181428;
+  }
+  .phone {
+    border-color: #0a0815;
+    box-shadow:
+      0 0 0 2px #b7a4de,
+      0 12px 26px #12092880;
+  }
+  .phone > .row i {
+    background: #07050c;
+  }
+  .home-line {
+    background: #b4a8cf;
+  }
+  .cash-phone label,
+  .miniCard.waiting {
+    color: var(--muted);
+  }
+  .cash-phone label span,
+  .miniCard.waiting {
+    background: #302743;
+  }
+  .miniCard:not(.waiting) {
+    background: linear-gradient(125deg, #432280, #8449ff);
+  }
+  .application .mono,
+  .application svg {
+    color: var(--accent);
+  }
+  .application b.missing {
+    color: var(--warn);
+  }
+  .flow li:not(:last-child):after {
+    background: var(--outline);
+  }
+  .flow li.done:after {
+    background: #55c9a5;
+  }
+  .flow li.active:after {
+    background: linear-gradient(to right, var(--outline), var(--accent), var(--outline));
+    background-size: 200%;
+  }
+  .flow span {
+    color: var(--muted);
+    background: var(--raised);
+  }
+  .flow .done span,
+  .application > div:last-child {
+    background: var(--ok-bg);
+    color: var(--ok);
+  }
+  .flow .blocked span,
+  .application > div.stopped:last-child {
+    background: var(--warn-bg);
+    color: var(--warn);
+  }
+  .flow .active span {
+    background: #3d285d;
+    color: #d9bbff;
+  }
+  .meter div {
+    background: #332a4d;
+  }
+  .meter i {
+    background: #a395bf;
+  }
+  .meter + .meter i {
+    background: var(--ok);
+  }
+
+  /* Keep telemetry distinct from the violet banking signals. */
+  .cold-studio {
+    --teal: #78ebd0;
+  }
+  .cold-lead .mono,
+  .health dt {
+    color: var(--muted);
+  }
+  .tour-controls button:first-child {
+    background: #123a3b;
+  }
+  .tour-controls button:first-child:hover {
+    background: #17494a;
+  }
+  .cold-chapters {
+    background: #100d1d;
+  }
+  .cold-chapters button {
+    color: var(--muted);
+  }
+  .cold-chapters button:hover {
+    background: #241d38;
+  }
+  .cold-chapters button[aria-pressed='true'] {
+    background: #203c40;
+    color: #9bf4df;
+  }
+  .field-action .btn {
+    background: #087063;
+  }
+  .field-action .btn:hover:not(:disabled) {
+    background: #075c54;
+  }
+  .event-progress span,
+  .link-path i {
+    background: var(--outline);
+  }
+  .event-progress .filled {
+    background: var(--teal);
+  }
+  .sending-data i {
+    background: linear-gradient(90deg, #2c796e, #77e7c8 45%, #befff1 50%, #2d9882 58%, #2c796e);
+    background-size: 200%;
+  }
+  .sparkline path {
+    stroke: var(--outline);
+  }
+  .sparkline polyline {
+    stroke: #42c7a8;
+  }
+  .sparkline circle {
+    fill: var(--teal);
+  }
+}

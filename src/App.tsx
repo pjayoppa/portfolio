@@ -70,6 +70,31 @@ function Socials() {
     </div>
   )
 }
+function ThemeToggle() {
+  const [violet, setViolet] = useState(() => document.documentElement.dataset.theme === 'violet')
+  const label = violet ? 'Switch to light mode' : 'Switch to dark violet mode'
+
+  function toggle() {
+    const next = violet ? 'light' : 'violet'
+    document.documentElement.dataset.theme = next
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
+    if (meta)
+      meta.content = getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()
+    setViolet(!violet)
+    try {
+      localStorage.setItem('pj-theme', next)
+    } catch {
+      // Keep the active selection for this page even with storage disabled.
+    }
+  }
+
+  return (
+    <button type="button" className="theme-toggle" aria-label={label} title={label} onClick={toggle}>
+      <Icon name={violet ? 'sun' : 'moon'} size={19} />
+    </button>
+  )
+}
+
 function Header() {
   const [menu, setMenu] = useState(false)
   const [current, setCurrent] = useState('')
@@ -105,7 +130,7 @@ function Header() {
     >
       <div className="wrap topbar row between">
         <a className="brand row" href="#top" onClick={() => setMenu(false)}>
-          <img src="/favicon.svg" alt="" width="33" height="33" />
+          <span className="brand-mark" aria-hidden="true" />
           PJ Abante
         </a>
         <button
@@ -129,7 +154,10 @@ function Header() {
             </a>
           ))}
         </nav>
-        <Socials />
+        <div className="header-tools row">
+          <Socials />
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   )
@@ -335,8 +363,7 @@ export default function App() {
             <p>
               One of my first big lessons came from refrigerated containers. A device still had to
               record what happened when the network dropped. At RCBC, I ask a similar question. If a
-              payment goes through but the app times out, what happens when the customer tries
-              again?
+              payment goes through but the app times out, what happens when the customer tries again?
             </p>
             <dl>
               {skills.map(([name, list]) => (

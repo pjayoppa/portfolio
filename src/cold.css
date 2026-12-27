@@ -1,10 +1,10 @@
 .studio.cold-studio {
   width: min(1140px, 95vw);
-  background: #fff;
+  background: var(--surface);
   --teal: #006758;
 }
 .cold-studio .studio-bar {
-  background: #fff;
+  background: var(--surface);
   padding-block: 8px;
 }
 .cold-body {
@@ -241,7 +241,7 @@
 }
 .model-pin:hover,
 .model-pin:focus-visible {
-  background: #fff;
+  background: var(--surface);
   box-shadow: 0 0 0 6px #04b699;
 }
 .condenser {

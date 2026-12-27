@@ -1,10 +1,21 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="violet">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="theme-color" content="#fafbfd" />
+    <meta name="theme-color" content="#0e0b19" />
+    <script>
+      // Resolve a returning visitor's preference before the first paint.
+      try {
+        if (localStorage.getItem('pj-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#fafbfd'
+        }
+      } catch {
+        // The default theme also works when storage is unavailable.
+      }
+    </script>
     <meta
       name="description"
       content="PJ Abante, a .NET backend engineer in the Philippines. Explore interactive demos of mobile banking APIs, request integrity and offline IoT monitoring."

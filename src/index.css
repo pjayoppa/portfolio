@@ -11,10 +11,14 @@
   src: url('./assets/fonts/inter-latin-wght-normal.woff2') format('woff2');
 }
 :root {
+  color-scheme: light;
   --paper: #fafbfd;
+  --surface: #fff;
+  --primary: var(--accent);
+  --primary-hover: #103bdd;
   --ink: #101929;
   --muted: #4b5a71;
-  --blue: #224ef5;
+  --accent: #224ef5;
   --line: #d8dfec;
   --mono: 'IBM Plex Mono', monospace;
   font-family: Inter, Arial, sans-serif;
@@ -115,7 +119,7 @@ p {
   padding: 0 21px;
   min-height: 50px;
   color: white;
-  background: var(--blue);
+  background: var(--primary);
   font-size: 15px;
   letter-spacing: -0.025em;
   font-weight: 570;
@@ -126,7 +130,7 @@ p {
     box-shadow 0.2s;
 }
 .btn:hover:not(:disabled) {
-  background: #103bdd;
+  background: var(--primary-hover);
   transform: translateY(-2px);
   box-shadow: 0 7px 20px #1c44ff20;
 }

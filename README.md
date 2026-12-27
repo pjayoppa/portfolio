@@ -2,6 +2,10 @@
 
 React, TypeScript and Vite. The banking and IoT simulations use fictional data and run in memory in the browser. They do not call a bank, Azure, a physical camera or a modem.
 
+## Appearance
+
+The portfolio opens in dark violet. Use the sun or moon button in the header to switch between light and dark violet. If local storage is available, the browser remembers the choice under `pj-theme`. With storage disabled, the switch still works for the current page.
+
 ## Local development
 
 Use Node.js 22.12+ or 24 LTS and npm. From the repository root run

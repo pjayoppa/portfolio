@@ -84,7 +84,7 @@
   min-height: 30px;
 }
 .pin svg {
-  color: var(--blue);
+  color: var(--accent);
 }
 .pin-0 {
   left: 82%;
@@ -104,8 +104,8 @@
 .pin[aria-expanded='true'],
 .pin:hover,
 .motion:hover {
-  border-color: var(--blue);
-  color: var(--blue);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 .motion {
   right: 7%;
@@ -121,7 +121,7 @@
   transform: translate(-50%, -50%);
   width: min(300px, 85%);
   padding: 21px;
-  background: white;
+  background: var(--surface);
   border-radius: 15px;
   border: 1px solid #d7e3fa;
   box-shadow: 0 15px 50px #11255d29;
@@ -131,7 +131,7 @@
   margin: 6px 0 13px;
 }
 .annotation .row {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 14px;
   font-weight: 600;
   gap: 6px;

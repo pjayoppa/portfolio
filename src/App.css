@@ -7,7 +7,7 @@
   top: -120px;
   z-index: 20;
   padding: 12px;
-  background: white;
+  background: var(--surface);
 }
 .skip:focus {
   top: 10px;
@@ -24,11 +24,44 @@ header {
   height: 80px;
   position: relative;
 }
+.header-tools {
+  gap: 21px;
+}
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  transition:
+    background 0.18s,
+    border-color 0.18s,
+    color 0.18s;
+}
+.theme-toggle:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+.theme-toggle svg {
+  transition: transform 0.26s ease;
+}
+.theme-toggle:hover svg {
+  transform: rotate(18deg);
+}
 .brand {
   font-size: 21px;
   letter-spacing: -0.055em;
   font-weight: 710;
   gap: 10px;
+}
+.brand-mark {
+  width: 33px;
+  aspect-ratio: 1;
+  background: var(--accent);
+  mask: url('/favicon.svg') center / contain no-repeat;
 }
 nav {
   display: flex;
@@ -52,7 +85,7 @@ nav a {
 nav a:hover,
 nav [aria-current],
 .socials a:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 .socials {
   gap: 16px;
@@ -103,7 +136,7 @@ h1 {
 }
 h1 span,
 footer h2 span {
-  color: var(--blue);
+  color: var(--accent);
 }
 .opening p {
   max-width: 25em;
@@ -151,7 +184,7 @@ h3 {
   border: 1px solid #dce3ef;
   border-radius: 20px;
   overflow: hidden;
-  background: white;
+  background: var(--surface);
   transition:
     box-shadow 0.28s,
     border-color 0.28s;
@@ -240,7 +273,7 @@ h3 {
 }
 .try {
   font-size: 15px;
-  color: var(--blue);
+  color: var(--accent);
   font-weight: 600;
   letter-spacing: -0.02em;
   gap: 8px;
@@ -274,7 +307,7 @@ details[open] summary > svg {
   border: 1px solid #dce3ef;
   border-radius: 16px;
   margin-top: 22px;
-  background: white;
+  background: var(--surface);
 }
 .independent summary {
   font-size: 19px;
@@ -290,7 +323,7 @@ details[open] summary > svg {
   flex-shrink: 0;
 }
 summary:hover {
-  color: var(--blue);
+  color: var(--accent);
 }
 .independent p {
   max-width: 780px;
@@ -298,7 +331,7 @@ summary:hover {
 }
 .appIcon,
 .honor {
-  color: var(--blue);
+  color: var(--accent);
   background: #ecf2ff;
   border-radius: 10px;
 }
@@ -362,7 +395,7 @@ summary:hover {
   margin-top: 12px;
 }
 .job li::marker {
-  color: var(--blue);
+  color: var(--accent);
 }
 .bio {
   font-size: clamp(21px, 2vw, 28px);
@@ -470,7 +503,7 @@ footer button:hover {
   .topbar {
     height: 68px;
   }
-  .topbar .socials {
+  .header-tools {
     margin-left: auto;
   }
   .menu {
@@ -551,11 +584,19 @@ footer button:hover {
   }
 }
 @media (max-width: 520px) {
+  .topbar,
+  .topbar .header-tools {
+    gap: 10px;
+  }
+  .theme-toggle {
+    height: 36px;
+    width: 36px;
+  }
   .brand {
     font-size: 18px;
     gap: 7px;
   }
-  .brand img {
+  .brand-mark {
     width: 28px;
   }
   .socials {
@@ -625,5 +666,23 @@ footer button:hover {
   }
   .invitation p {
     font-size: 15px;
+  }
+}
+@media (max-width: 360px) {
+  .topbar,
+  .topbar .header-tools,
+  .topbar .socials {
+    gap: 6px;
+  }
+  .topbar .brand {
+    gap: 6px;
+    font-size: 16px;
+  }
+  .topbar .menu {
+    padding-inline: 3px 0;
+  }
+  .topbar .theme-toggle {
+    width: 34px;
+    height: 34px;
   }
 }

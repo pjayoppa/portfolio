@@ -10,7 +10,7 @@
 .contribution {
   margin-top: 16px;
   font-size: 14px;
-  color: var(--blue);
+  color: var(--accent);
 }
 .contribution summary {
   font-weight: 580;
@@ -147,7 +147,7 @@
   transition: transform 0.2s;
 }
 .guard [aria-checked='true'] span {
-  background: var(--blue);
+  background: var(--primary);
 }
 .guard [aria-checked='true'] span:after {
   transform: translateX(12px);

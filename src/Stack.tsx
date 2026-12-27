@@ -61,7 +61,11 @@ function Definitions() {
           y2={['white', 'base', 'face', 'glass'].includes(id) ? '.65' : '0'}
         >
           {stops.map((color, i) => (
-            <stop key={i} offset={i / (stops.length - 1)} stopColor={color} />
+            <stop
+              key={i}
+              offset={i / (stops.length - 1)}
+              stopColor={`var(--chip-${id}-${i}, ${color})`}
+            />
           ))}
         </linearGradient>
       ))}
@@ -118,18 +122,18 @@ function Lines() {
             const path = `M${x} 39V${y}l${end - x} ${Math.abs(end - x) * 0.56}V${90 - (i % 3) * 3}`
             return (
               <g key={i}>
-                <path d={path} stroke="#88a5db" strokeWidth=".9" fill="none" />
+                <path d={path} stroke="var(--chip-trace, #88a5db)" strokeWidth=".9" fill="none" />
                 {i % 3 === 1 && (
                   <path
                     d={path}
                     className="pulse"
-                    stroke="#1e54ff"
+                    stroke="var(--chip-signal, #1e54ff)"
                     fill="none"
                     strokeWidth="2"
                     style={{ animationDelay: -i * 0.37 + 's' }}
                   />
                 )}
-                <circle cx={end} cy={90 - (i % 3) * 3} r="1.75" fill="#4b7af9" />
+                <circle cx={end} cy={90 - (i % 3) * 3} r="1.75" fill="var(--chip-signal, #4b7af9)" />
               </g>
             )
           })}
@@ -146,7 +150,13 @@ function Lines() {
 function Server() {
   return (
     <g transform="translate(340 378)">
-      <path d={slab} fill="#112e68" opacity=".29" transform="translate(0 65)" filter="url(#shadow)" />
+      <path
+        d={slab}
+        fill="#112e68"
+        opacity=".29"
+        transform="translate(0 65)"
+        filter="url(#shadow)"
+      />
       <g transform="translate(0 37)">
         <Plate depth={8} side="metal" face="base" />
       </g>
@@ -169,7 +179,7 @@ function Server() {
       <path
         d={slab}
         transform="translate(0 -12) scale(.85)"
-        fill="#124bff"
+        fill="var(--chip-glow, #124bff)"
         opacity=".6"
         filter="url(#shadow)"
       />
@@ -207,14 +217,20 @@ function Server() {
 function Security() {
   return (
     <g transform="translate(340 272)">
-      <path d={slab} transform="translate(0 28)" fill="#1f50ff" filter="url(#shadow)" opacity=".42" />
+      <path
+        d={slab}
+        transform="translate(0 28)"
+        fill="var(--chip-glow, #1f50ff)"
+        filter="url(#shadow)"
+        opacity=".42"
+      />
       <g transform="translate(0 20)">
         <Plate depth={5} side="blue" face="face" stroke="#679bff" />
       </g>
       <g transform="translate(0 4)">
-        <Plate depth={16} side="glass" face="glass" stroke="#2a6fff" />
+        <Plate depth={16} side="glass" face="glass" stroke="var(--chip-stroke, #2a6fff)" />
       </g>
-      <path d={slab} fill="url(#glass)" stroke="#0d45ef" />
+      <path d={slab} fill="url(#glass)" stroke="var(--chip-stroke, #0d45ef)" />
       <path d={slab} transform="scale(.97)" fill="none" stroke="#a7deff" strokeWidth="2" />
       <g transform={plane}>
         {range(17).map((i) => (
@@ -239,19 +255,25 @@ function Security() {
           />
         ))}
       </g>
-      <path d={edge} transform="translate(0 11)" fill="none" stroke="#a9edff" strokeWidth="2.5" />
       <path
         d={edge}
         transform="translate(0 11)"
         fill="none"
-        stroke="#97feff"
+        stroke="var(--chip-beam, #a9edff)"
+        strokeWidth="2.5"
+      />
+      <path
+        d={edge}
+        transform="translate(0 11)"
+        fill="none"
+        stroke="var(--chip-beam, #97feff)"
         strokeWidth="6"
         filter="url(#halo)"
       />
       <path
         d={slab}
         transform="translate(0 -23) scale(.86)"
-        fill="#0717b9"
+        fill="var(--chip-shade, #0717b9)"
         filter="url(#shadow)"
         opacity=".76"
       />
@@ -272,12 +294,18 @@ function Processor() {
       <path d={edge} transform="translate(0 13)" fill="none" stroke="#94afd4" />
       <path d={slab} transform="scale(.95)" fill="none" stroke="#adc2ea" strokeWidth="1.1" />
       <Lines />
-      <path d={slab} transform="scale(.52)" fill="#1147da" filter="url(#shadow)" opacity=".75" />
+      <path
+        d={slab}
+        transform="scale(.52)"
+        fill="var(--chip-glow, #1147da)"
+        filter="url(#shadow)"
+        opacity=".75"
+      />
       <g transform="translate(0 -10) scale(.46)">
         <Plate depth={22} side="dark" face="base" stroke="#365da8" />
       </g>
       <g transform="translate(0 -29) scale(.43)">
-        <Plate depth={43} side="blue" face="face" stroke="#003bcf" />
+        <Plate depth={43} side="blue" face="face" stroke="var(--chip-stroke, #003bcf)" />
         <path d={slab} transform="scale(.94)" fill="none" stroke="#c3f7ff" strokeWidth="2" />
       </g>
       <g
@@ -297,7 +325,15 @@ function Processor() {
       </g>
       <g transform="translate(126 38) skewY(-26.565)">
         {range(5).map((i) => (
-          <rect key={i} x={i * 8} y="3" rx="1.5" width="5" height="4" fill="#144cff" />
+          <rect
+            key={i}
+            x={i * 8}
+            y="3"
+            rx="1.5"
+            width="5"
+            height="4"
+            fill="var(--chip-signal, #144cff)"
+          />
         ))}
       </g>
     </g>
@@ -313,18 +349,18 @@ function Schematic({ active }: { active: number }) {
             key={i}
             d={`M-30 ${116 + i * 36}l740 370M710 ${116 + i * 36}l-740 370`}
             fill="none"
-            stroke="#b1c3e9"
+            stroke="var(--chip-grid, #b1c3e9)"
             opacity=".45"
             strokeWidth=".8"
           />
         ))}
         {wires.map((d, i) => (
           <g key={i}>
-            <path d={d} fill="none" stroke="#8aa8ee" strokeWidth="1.6" />
+            <path d={d} fill="none" stroke="var(--chip-wire, #8aa8ee)" strokeWidth="1.6" />
             <path
               d={d}
               fill="none"
-              stroke="#2252ff"
+              stroke="var(--chip-signal, #2252ff)"
               strokeWidth="3"
               className="packet"
               style={{ animationDelay: -i * 0.83 + 's' }}
@@ -343,7 +379,7 @@ function Schematic({ active }: { active: number }) {
       ].map(([x, y]) => (
         <g key={x} transform={`translate(${x} ${y})`}>
           <ellipse rx="8" ry="4" fill="#b7d4ff" stroke="#91aff8" />
-          <ellipse cy="-2" rx="5" ry="2.8" fill="#285afb" />
+          <ellipse cy="-2" rx="5" ry="2.8" fill="var(--chip-signal, #285afb)" />
         </g>
       ))}
       <g className={active === 2 ? 'lit' : ''}>
@@ -355,10 +391,15 @@ function Schematic({ active }: { active: number }) {
             const h = y + 92 - Math.abs(x) * 0.5
             return (
               <g key={x}>
-                <path d={`M${340 + x} ${h}v119`} stroke="#3967fb" strokeDasharray="4 5" opacity=".6" />
                 <path
                   d={`M${340 + x} ${h}v119`}
-                  stroke="#3464ff"
+                  stroke="var(--chip-via, #3967fb)"
+                  strokeDasharray="4 5"
+                  opacity=".6"
+                />
+                <path
+                  d={`M${340 + x} ${h}v119`}
+                  stroke="var(--chip-signal, #3464ff)"
                   strokeWidth="3"
                   className="pulse"
                   style={{ animationDelay: x / 121 + 's' }}
@@ -378,12 +419,12 @@ function Schematic({ active }: { active: number }) {
       </g>
       {['M478 110h35l38 -38h20', 'M200 276H144L109 241H91', 'M504 415h26l34 -34h15'].map((d, i) => (
         <g key={d}>
-          <path d={d} fill="none" stroke="#4d77ed" strokeWidth="1.25" />
+          <path d={d} fill="none" stroke="var(--chip-via, #4d77ed)" strokeWidth="1.25" />
           <circle
             cx={[478, 200, 504][i]}
             cy={[110, 276, 415][i]}
             r="5"
-            fill="#2353ff"
+            fill="var(--chip-signal, #2353ff)"
             stroke="white"
             strokeWidth="2"
           />

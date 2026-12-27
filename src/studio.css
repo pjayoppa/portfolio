@@ -70,7 +70,7 @@
   padding-top: 16px;
 }
 .simulation {
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 16px;
   overflow: hidden;
@@ -82,7 +82,8 @@
   min-height: 245px;
 }
 .console {
-  padding: 24px;
+  --console-padding: 24px;
+  padding: var(--console-padding);
 }
 .bank-stage,
 .race {
@@ -178,7 +179,7 @@
 .flow {
   display: flex;
   position: relative;
-  margin: 0 -7% 21px;
+  margin: 0 calc(-1 * var(--console-padding)) 21px;
 }
 .flow li {
   flex: 1;
@@ -237,7 +238,7 @@
   color: #bf480d;
 }
 .active span {
-  color: var(--blue);
+  color: var(--accent);
   background: #edf1ff;
 }
 .controls {
@@ -308,7 +309,7 @@
   background: #008971;
 }
 .skip-race {
-  color: var(--blue);
+  color: var(--accent);
   font-size: 14px;
   font-weight: 550;
   padding: 10px 0;
@@ -354,7 +355,7 @@
     order: 1;
   }
   .console {
-    padding: 18px;
+    --console-padding: 18px;
   }
 }
 @media (max-width: 500px) {
@@ -410,7 +411,7 @@
     font-size: 12px;
   }
   .console {
-    padding: 13px;
+    --console-padding: 13px;
   }
   .controls .btn {
     font-size: 12px;
