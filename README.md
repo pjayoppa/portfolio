@@ -1,75 +1,37 @@
-# React + TypeScript + Vite
+# PJ Abante · Backend engineering portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + TypeScript + Vite. All project demonstrations run locally, without credentials, telemetry, a database, or a backend.
 
-Currently, two official plugins are available:
+## Local development
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Use Node.js 22.12+ or 24 LTS with npm. From the repository root:
 
-## React Compiler
+    npm ci
+    npm run dev
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+Use the local URL printed by Vite. The banking demo uses the browser Web Crypto API, so open **localhost** or HTTPS. Stop Vite with Ctrl+C.
 
-## Expanding the ESLint configuration
+## Verification
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+    npm run lint
+    node --experimental-strip-types --test tests/simulation.test.mjs
+    npm run build
+    npm run preview
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Use the preview URL to test the production bundle. Vite outputs static files to dist/.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Open the three diagram labels by keyboard and pointer. Check that Escape dismisses the annotation and the demo separately.
+- In the banking demo, send the original and then the modified message. Only the original should return a card. The sample key is ephemeral and is never exported. The client-side example demonstrates message integrity only; it is not a production client authentication pattern.
+- Under Load time, compare the simulated 10 s and 1.5 s delays. 1.5 s illustrates the reported 1–2 s range.
+- Disconnect LTE in the IoT demo and change the temperature. The local counter should advance while the cloud value is frozen. Reconnect and watch the queue drain in order. The sample rate and batch size are illustrative.
+- Check the mobile menu, social links and email contact actions.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Editing guide
 
-```
+- src/App.tsx — page, portfolio content, timeline and contact details
+- src/Stack.tsx — exploded diagram and shortcuts into the demos
+- src/Studio.tsx — browser-only simulations and native dialog
+- src/simulation.ts — disposable HMAC example and offline queue logic
+- src/Artwork.tsx — illustrative phone and container artwork
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
-```
+This branch does not require any deployment configuration changes.

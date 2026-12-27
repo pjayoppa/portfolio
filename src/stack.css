@@ -1,0 +1,221 @@
+.stack {
+  isolation: isolate;
+  position: relative;
+  width: 115%;
+  margin-left: -5%;
+  align-self: center;
+}
+.stack:before,
+.stack:after {
+  content: '';
+  position: absolute;
+  inset: -5%;
+  z-index: -1;
+  pointer-events: none;
+}
+.stack:before {
+  background: radial-gradient(ellipse at 51% 57%, #ccddff94 0%, #d9ebff42 47%, transparent 68%);
+}
+.stack:after {
+  background: radial-gradient(#abc2ec 0.8px, transparent 1px) center/16px 16px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 72%);
+}
+.stack-art {
+  width: 100%;
+  overflow: visible;
+}
+.packet,
+.pulse {
+  stroke-linecap: round;
+  stroke-dasharray: 13 340;
+  animation: pass 3.3s linear infinite;
+}
+.pulse {
+  stroke-dasharray: 6 146;
+  animation: pass 2.75s linear infinite;
+}
+.blink {
+  animation: signal 2s steps(2) infinite;
+}
+@keyframes signal {
+  50% {
+    opacity: 0.35;
+  }
+}
+@keyframes pass {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -353;
+  }
+}
+@keyframes vertical {
+  to {
+    stroke-dashoffset: -152;
+  }
+}
+.pulse {
+  animation-name: vertical;
+}
+.lit {
+  filter: drop-shadow(0 0 9px #3162ff99);
+}
+.paused * {
+  animation-play-state: paused;
+}
+.pin,
+.motion {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 7px;
+  border: 1px solid #cad7ee;
+  font-size: clamp(10px, 0.83vw, 12px);
+  background: #ffffffed;
+  box-shadow: 0 2px 6px #10398309;
+  color: #243653;
+  transition: 0.2s;
+}
+.pin {
+  padding: 7px 10px;
+  min-height: 30px;
+}
+.pin svg {
+  color: var(--blue);
+}
+.pin-0 {
+  left: 82%;
+  top: 12.6%;
+  transform: translateY(-50%);
+}
+.pin-1 {
+  right: 84%;
+  top: 42.3%;
+  transform: translateY(-50%);
+}
+.pin-2 {
+  left: 83%;
+  top: 66.85%;
+  transform: translateY(-50%);
+}
+.pin[aria-expanded='true'],
+.pin:hover,
+.motion:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.motion {
+  right: 7%;
+  bottom: 4%;
+  height: 30px;
+  width: 30px;
+  border-radius: 50%;
+}
+.annotation {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: min(300px, 85%);
+  padding: 21px;
+  background: white;
+  border-radius: 15px;
+  border: 1px solid #d7e3fa;
+  box-shadow: 0 15px 50px #11255d29;
+}
+.annotation p {
+  font-size: 14px;
+  margin: 6px 0 13px;
+}
+.annotation .row {
+  color: var(--blue);
+  font-size: 14px;
+  font-weight: 600;
+  gap: 6px;
+}
+.dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 8px;
+}
+@media (max-width: 1100px) {
+  .pin {
+    gap: 3px;
+    padding: 4px 6px;
+  }
+  .stack {
+    width: 112%;
+  }
+}
+@media (max-width: 800px) {
+  .stack {
+    width: min(103%, 530px);
+    margin: 0 auto;
+  }
+  .pin-1 {
+    right: 81%;
+  }
+  .pin-2 {
+    left: 81%;
+  }
+  .motion {
+    right: 1%;
+  }
+}
+@media (max-width: 520px) {
+  .pin-0,
+  .pin-2 {
+    left: auto;
+    right: 1%;
+  }
+  .pin-1 {
+    right: auto;
+    left: 0;
+  }
+  .pin {
+    font-size: 9px;
+    min-height: 26px;
+  }
+  .motion {
+    bottom: 1%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .motion {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .stack-art {
+    transition: transform 0.35s ease-out;
+  }
+  .stack:not(.paused) .stack-art {
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  }
+  .hovering {
+    animation: levitate 5s ease-in-out infinite;
+  }
+  .paused .hovering {
+    animation-play-state: paused;
+  }
+  @keyframes levitate {
+    50% {
+      transform: translateY(-7px);
+    }
+  }
+}
+@media (min-width: 521px) and (max-width: 800px) {
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+  .opening {
+    width: 100%;
+    max-width: 530px;
+  }
+}

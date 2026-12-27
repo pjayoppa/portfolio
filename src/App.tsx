@@ -1,414 +1,358 @@
-import "./App.css";
+import { useEffect, useState } from 'react'
+import Icon from './Icon'
+import Stack, { type Story } from './Stack'
+import Studio from './Studio'
+import { BankArt, ContainerArt } from './Artwork'
+import './App.css'
 
-function App() {
+const github = 'https://github.com/pjayoppa'
+const linkedin = 'https://www.linkedin.com/in/pj-abante-6b90571a2'
+const email = 'abante.peejay@gmail.com'
+const sections = ['Work', 'Experience', 'About', 'Contact']
+const roles = [
+  {
+    company: 'RCBC',
+    title: 'Analyst Programmer · Junior Assistant Manager',
+    date: 'Aug 2022 – Present',
+    intro:
+      'I develop online banking APIs for Rizal Commercial Banking Corporation. I joined through Vertere Global Solutions in August 2022 and moved to a permanent role in June 2024.',
+    points: [
+      'Designed the Loans API, from processing rules and database schemas to integrations with core banking systems.',
+      'Integrated a financial partner’s virtual account onboarding flow and secured API integrations with OAuth, mTLS, JWS and JWE.',
+      'Reviewed code, mentored junior developers, estimated work and wrote API documentation. I also deployed through GitLab CI/CD and diagnosed production incidents.',
+    ],
+  },
+  {
+    company: 'Pacific Data Resources Asia',
+    title: 'Software Engineer · Client projects',
+    date: 'Jul 2019 – Aug 2022',
+    intro:
+      'I worked on embedded software, customer-facing web applications and reporting systems for three clients.',
+    points: [
+      'Cool Innovation Japan — Built a monitoring system and web portal for refrigerated containers deployed in Japan, Thailand and the Philippines.',
+      'Clark Electric — Updated billing logic and SQL Server Reporting Services reports to improve the accuracy of printed bills.',
+      'Valenzuela City Government — Improved map loading and tax report exports in the iGIS web app, then trained more than 20 city employees.',
+    ],
+  },
+]
+const skills = [
+  ['Backend', 'C# · .NET · ASP.NET Core · REST · SOAP'],
+  ['Data', 'SQL Server · MySQL · PostgreSQL · Oracle'],
+  ['Delivery', 'Git · GitLab CI/CD · IIS · Linux · Postman'],
+  ['Devices', 'Python · Raspberry Pi · Flutter · Dart · SSH'],
+]
+function Clock() {
+  const [now, setNow] = useState(new Date())
+  useEffect(() => {
+    const id = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(id)
+  }, [])
   return (
-    <div className="portfolio">
-      {/* Navigation */}
-      <nav className="navbar">
-        <div className="nav-container">
-          <a href="#" className="logo">
-            PJ<span>.</span>
-          </a>
-
-          <div className="nav-links">
-            <a href="#about">About</a>
-            <a href="#experience">Experience</a>
-            <a href="#projects">Projects</a>
-            <a href="#skills">Skills</a>
-            <a href="#contact">Contact</a>
-          </div>
-        </div>
-      </nav>
-
-      {/* Hero */}
-      <section className="hero">
-        <div className="container">
-          <p className="eyebrow">BACKEND / API DEVELOPER</p>
-
-          <h1>
-            PJ Abante
-          </h1>
-
-          <h2>
-            Building reliable backend systems,
-            APIs, and integrations.
-          </h2>
-
-          <p className="hero-description">
-            Software engineer with nearly 8 years of experience
-            building backend services, APIs, transaction systems,
-            enterprise integrations, and automation solutions.
-          </p>
-
-          <div className="hero-buttons">
-            <a href="#projects" className="button primary">
-              View Projects
-            </a>
-
-            <a href="#contact" className="button secondary">
-              Contact Me
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Career Snapshot */}
-      <section className="snapshot">
-        <div className="container snapshot-grid">
-          <div>
-            <strong>~8</strong>
-            <span>Years Experience</span>
-          </div>
-
-          <div>
-            <strong>Backend</strong>
-            <span>Primary Focus</span>
-          </div>
-
-          <div>
-            <strong>Banking</strong>
-            <span>Current Industry</span>
-          </div>
-
-          <div>
-            <strong>API</strong>
-            <span>Integration Focus</span>
-          </div>
-        </div>
-      </section>
-
-      {/* About */}
-      <section id="about" className="section">
-        <div className="container">
-          <p className="eyebrow">ABOUT</p>
-
-          <h2 className="section-title">
-            I build the systems behind the interface.
-          </h2>
-
-          <div className="two-column">
-            <p>
-              {/* My work focuses primarily on backend development,
-              APIs, database integration, transaction processing,
-              automation, and enterprise system integration. */}
-
-              Over the past 8 years, I’ve progressed from developing ASP.NET MVC 
-              applications with geospatial data, 
-              to building self-sustaining IoT systems using Python,
-               Raspberry Pi, and cloud services, and eventually into banking and fintech.
-            </p>
-
-            <p>
-              {/* My experience spans banking and fintech systems,
-              IoT research and development, distributed device communication,
-              geospatial applications, and production support. */}
-              Today, I focus on backend APIs, partner integrations, 
-              automation, transaction processing, 
-              and API security—including implementing HMAC-based request 
-              validation to protect public APIs against request tampering 
-              and unauthorized traffic.
-            </p>
-
-            
-            {/* <p>
-             Recently, I have been focused on API security enhancements, implementing HMAC-based request signing and validation for public-facing APIs. The mechanism verifies that incoming requests have not been modified in transit, helping mitigate payload tampering, unauthorized requests, and malicious traffic targeting backend services.
-            </p> */}
-          </div>
-        </div>
-      </section>
-
-      {/* Experience */}
-      <section id="experience" className="section dark-section">
-        <div className="container">
-          <p className="eyebrow">EXPERIENCE</p>
-
-          <h2 className="section-title">
-            Professional experience
-          </h2>
-
-          <div className="experience-list">
-
-            <article className="experience-item">
-              <div className="experience-date">
-                2025 — Present
-              </div>
-
-              <div>
-                <h3>API Developer / Programmer Analyst</h3>
-                <h4>RCBC</h4>
-
-                <p>
-                  Backend and API development focused on banking,
-                  transaction processing, system integrations,
-                  automation, and production support.
-                </p>
-
-                <ul>
-                  <li>
-                    Develop and maintain enterprise banking APIs
-                  </li>
-                  <li>
-                    Build transaction-processing workflows
-                  </li>
-                  <li>
-                    Integrate external financial platforms
-                  </li>
-                  <li>
-                    Work with Oracle databases and SQL
-                  </li>
-                  <li>
-                    Troubleshoot production and integration issues
-                  </li>
-                </ul>
-              </div>
-            </article>
-
-            <article className="experience-item">
-              <div className="experience-date">
-                Previous
-              </div>
-
-              <div>
-                <h3>Software Engineer</h3>
-                <h4>Vertere Global Solutions</h4>
-
-                <p>
-                  Worked on enterprise application development,
-                  backend services, APIs, integrations, and
-                  production systems.
-                </p>
-              </div>
-            </article>
-
-            <article className="experience-item">
-              <div className="experience-date">
-                Previous
-              </div>
-
-              <div>
-                <h3>IoT Software Engineer</h3>
-                <h4>R&D Project</h4>
-
-                <p>
-                  Worked with Raspberry Pi devices, Python,
-                  MySQL, TCP/IP communication, and distributed
-                  IoT deployments.
-                </p>
-              </div>
-            </article>
-
-          </div>
-        </div>
-      </section>
-
-      {/* Projects */}
-      <section id="projects" className="section">
-        <div className="container">
-          <p className="eyebrow">SELECTED WORK</p>
-
-          <h2 className="section-title">
-            Projects & engineering work
-          </h2>
-
-          <div className="projects-grid">
-
-            <article className="project-card">
-              <span className="project-number">04</span>
-
-              <h3>Autonomous IoT Monitoring System</h3>
-
-              <p className="project-type">
-                Raspberry Pi / IoT
-              </p>
-
-              <p>
-            Designed and developed a self-sustaining IoT system built around Raspberry Pi devices. 
-            The system collected location and sensor data, communicated over TCP/IP, 
-            connected to the internet through a SIM7600 cellular module, and transmitted
-             data to cloud services.
-
-Each device maintained local data storage through MySQL and an 
-Apache server running directly on the Raspberry Pi, allowing it to 
-continue operating independently while synchronizing data to the cloud. 
-I also implemented device monitoring and self-diagnostic logic that could detect
- abnormal conditions and identify potential hardware, connectivity,
-  or system issues—essentially giving the device a basic level of autonomous decision-making.
-              </p>
-
-              <div className="tags">
-                <span>Python</span>
-                <span>Raspberry Pi</span>
-                <span>MySQL</span>
-                <span>TCP/IP</span>
-              </div>
-            </article>
-
-            <article className="project-card">
-              <span className="project-number">01</span>
-
-              <h3>Loan Application & Onboarding Platform</h3>
-
-              <p className="project-type">
-                Transaction Processing System
-              </p>
-
-              <p>
-               Developed backend APIs supporting the loan lifecycle, 
-               from application and availment through payment processing and related
-                automated workflows. Built and maintained the supporting database processes, 
-                integrations, and scheduled jobs required to move transactions 
-                through the system reliably.
-              </p>
-
-              <div className="tags">
-                <span>C#</span>
-                <span>.NET</span>
-                <span>Oauth</span>
-                <span>SQL Server</span>
-              </div>
-            </article>
-
-            <article className="project-card">
-              <span className="project-number">02</span>
-
-              <h3>International Fintech Integration</h3>
-
-              <p className="project-type">
-                Fintech API Integration
-              </p>
-
-              <p>
-               Developed backend APIs and integration services 
-               connecting banking systems with an international 
-               fintech partner. Worked on transaction processing, 
-               request/response handling, security requirements, 
-               and integration workflows between internal banking services and external systems.
-              </p>
-
-              <div className="tags">
-                <span>C#</span>
-                <span>HMAC</span>
-                <span>SQL Server</span>
-              </div>
-            </article>
-
-            <article className="project-card">
-              <span className="project-number">03</span>
-
-              <h3>Banking Automation</h3>
-
-              <p className="project-type">
-                Backend Automation
-              </p>
-
-              <p>
-                Developed automated backend workflows for
-                recurring banking operations and transaction
-                processing.
-              </p>
-
-              <div className="tags">
-                <span>C#</span>
-                <span>.NET</span>
-                <span>Oracle</span>
-              </div>
-            </article>
-
-            
-
-          </div>
-        </div>
-      </section>
-
-      {/* Skills */}
-      <section id="skills" className="section dark-section">
-        <div className="container">
-          <p className="eyebrow">TECHNICAL SKILLS</p>
-
-          <h2 className="section-title">
-            Technologies I work with
-          </h2>
-
-          <div className="skills">
-            <span>C#</span>
-            <span>.NET</span>
-            <span>.NET Framework</span>
-            <span>REST APIs</span>
-            <span>Oracle</span>
-            <span>SQL</span>
-            <span>Stored Procedures</span>
-            <span>IIS</span>
-            <span>JSON</span>
-            <span>API Integration</span>
-            <span>Transaction Processing</span>
-            <span>Python</span>
-            <span>MySQL</span>
-            <span>TCP/IP</span>
-            <span>Raspberry Pi</span>
-            <span>AWS</span>
-            <span>Postman</span>
-          </div>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section id="contact" className="section contact-section">
-        <div className="container">
-          <p className="eyebrow">CONTACT</p>
-
-          <h2 className="section-title">
-            Let's build something reliable.
-          </h2>
-
-          <p className="contact-description">
-            I'm interested in backend engineering, API
-            development, platform engineering, fintech systems,
-            and international software engineering opportunities.
-          </p>
-
-          <div className="hero-buttons">
-            <a
-              href="https://github.com/pjayoppa"
-              target="_blank"
-              rel="noreferrer"
-              className="button secondary"
-            >
-              GitHub
-            </a>
-
-            <a
-              href="https://www.linkedin.com/in/pj-abante-6b90571a2"
-              target="_blank"
-              rel="noreferrer"
-              className="button secondary"
-            >
-              LinkedIn
-            </a>
-
-            <a
-              href="mailto:abante.peejay@gmail.com"
-              className="button primary"
-            >
-              Email Me
-            </a>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer>
-        <div className="container">
-          <p>
-            © {new Date().getFullYear()} PJ Abante
-          </p>
-
-          <p>
-            Backend / API Developer
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
+    <time>
+      {now.toLocaleTimeString('en-US', {
+        timeZone: 'Asia/Manila',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+      })}
+    </time>
+  )
 }
-
-export default App;
+function Socials() {
+  return (
+    <div className="socials row">
+      <a aria-label="GitHub" href={github} target="_blank" rel="noreferrer">
+        <Icon name="github" size={22} />
+      </a>
+      <a aria-label="LinkedIn" href={linkedin} target="_blank" rel="noreferrer">
+        <Icon name="linkedin" size={22} />
+      </a>
+    </div>
+  )
+}
+function Header() {
+  const [menu, setMenu] = useState(false)
+  const [current, setCurrent] = useState('')
+  useEffect(() => {
+    const update = () => {
+      const id = sections.findLast(
+        (n) =>
+          (document.getElementById(n.toLowerCase())?.getBoundingClientRect().top ?? Infinity) <
+          window.innerHeight * 0.38,
+      )
+      setCurrent(
+        window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 4
+          ? 'Contact'
+          : id || '',
+      )
+    }
+    const close = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMenu(false)
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('keydown', close)
+    return () => {
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('keydown', close)
+    }
+  }, [])
+  return (
+    <header
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setMenu(false)
+      }}
+    >
+      <div className="wrap topbar row between">
+        <a className="brand row" href="#top" onClick={() => setMenu(false)}>
+          <img src="/favicon.svg" alt="" width="33" height="33" />
+          PJ Abante
+        </a>
+        <button
+          className="menu"
+          aria-label={menu ? 'Close navigation' : 'Open navigation'}
+          aria-expanded={menu}
+          aria-controls="nav"
+          onClick={() => setMenu(!menu)}
+        >
+          <Icon name={menu ? 'close' : 'menu'} size={25} />
+        </button>
+        <nav id="nav" className={menu ? 'expanded' : ''}>
+          {sections.map((n) => (
+            <a
+              key={n}
+              aria-current={current === n ? 'location' : undefined}
+              href={'#' + n.toLowerCase()}
+              onClick={() => setMenu(false)}
+            >
+              {n}
+            </a>
+          ))}
+        </nav>
+        <Socials />
+      </div>
+    </header>
+  )
+}
+function Experience() {
+  return (
+    <section id="experience" className="wrap split ruled">
+      <h2>Experience</h2>
+      <div>
+        {roles.map((r, i) => (
+          <article className="job" key={r.company}>
+            <div className="row between">
+              <h3>{r.company}</h3>
+              <span className="mono">{r.date}</span>
+            </div>
+            <strong>{r.title}</strong>
+            <p>{r.intro}</p>
+            {i === 0 && (
+              <div className="honor row">
+                <Icon name="award" size={23} />
+                <div>
+                  <b>Most Wanted Award · Developer, 2026</b>
+                  <p>Unanimous team vote · 16 of 16 votes cast.</p>
+                </div>
+              </div>
+            )}
+            <details>
+              <summary>
+                What I worked on <Icon name="plus" size={17} />
+              </summary>
+              <ul>
+                {r.points.map((x) => (
+                  <li key={x}>{x}</li>
+                ))}
+              </ul>
+            </details>
+          </article>
+        ))}
+      </div>
+    </section>
+  )
+}
+function Contact() {
+  const [copied, setCopied] = useState('')
+  useEffect(() => {
+    if (copied) {
+      const id = setTimeout(() => setCopied(''), 3200)
+      return () => clearTimeout(id)
+    }
+  }, [copied])
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(email)
+      setCopied('Copied!')
+    } catch {
+      setCopied('Select the address to copy it manually.')
+    }
+  }
+  return (
+    <footer id="contact">
+      <div className="wrap">
+        <div className="row between invitation">
+          <div>
+            <h2>
+              Get in touch<span>.</span>
+            </h2>
+            <p>For backend roles, project questions or a conversation about the work.</p>
+          </div>
+          <div className="row address">
+            <a href={'mailto:' + email}>{email}</a>
+            <button aria-label="Copy email address" onClick={copy}>
+              <Icon name={copied === 'Copied!' ? 'check' : 'copy'} />
+            </button>
+            <span role="status">{copied}</span>
+          </div>
+        </div>
+        <div className="row between bottom">
+          <small>© {new Date().getFullYear()} PJ Abante</small>
+          <Socials />
+          <a href="#top" className="row">
+            Back to top <Icon name="up" size={16} />
+          </a>
+        </div>
+      </div>
+    </footer>
+  )
+}
+export default function App() {
+  const [story, setStory] = useState<Story | null>(null)
+  return (
+    <div id="top">
+      <a className="skip" href="#work">
+        Skip to work
+      </a>
+      <Header />
+      <main>
+        <section className="hero wrap">
+          <div className="opening">
+            <div className="location row mono">
+              <span className="beacon" />
+              Taguig, PH <i /> <Clock />
+            </div>
+            <h1>
+              Backend
+              <br />
+              Engineer<span>.</span>
+            </h1>
+            <p>
+              I’m PJ Abante. I build secure .NET APIs for mobile banking and IoT systems for refrigerated
+              cargo.
+            </p>
+            <div className="row actions">
+              <a className="btn" href="#work">
+                Explore work <Icon name="down" size={18} />
+              </a>
+              <a className="btn outline" href="#contact">
+                Contact me <Icon name="mail" size={18} />
+              </a>
+            </div>
+          </div>
+          <Stack open={setStory} />
+        </section>
+        <section className="wrap ruled" id="work">
+          <h2>Selected work</h2>
+          <div className="cards">
+            <button
+              className="feature"
+              aria-label="Run the banking demo"
+              onClick={() => setStory('security')}
+              aria-haspopup="dialog"
+            >
+              <div className="cover financial">
+                <span className="category mono">01 / Banking</span>
+                <BankArt />
+                <span className="launch">
+                  <Icon name="link" size={23} />
+                </span>
+              </div>
+              <div className="caption">
+                <span className="mono">RCBC · C# / .NET / SQL Server</span>
+                <h3>Inside a banking request</h3>
+                <p>
+                  Test a signed request, then compare dashboard load times. I reworked the API calls to
+                  cut the wait from 10 seconds to 1–2.
+                </p>
+                <span className="try row">
+                  Run the banking demo <Icon name="next" size={18} />
+                </span>
+              </div>
+            </button>
+            <button
+              className="feature"
+              aria-label="Run the IoT demo"
+              onClick={() => setStory('sensors')}
+              aria-haspopup="dialog"
+            >
+              <div className="cover cargo">
+                <span className="category mono">02 / IoT</span>
+                <ContainerArt />
+                <span className="launch">
+                  <Icon name="link" size={23} />
+                </span>
+              </div>
+              <div className="caption">
+                <span className="mono">Cool Innovation · Python / Raspberry Pi</span>
+                <h3>Cold storage, on the move</h3>
+                <p>
+                  Disconnect a container from the network. Watch the Pi store readings locally and sync
+                  them to the cloud when LTE returns.
+                </p>
+                <span className="try row">
+                  Run the IoT demo <Icon name="next" size={18} />
+                </span>
+              </div>
+            </button>
+          </div>
+          <details className="independent">
+            <summary>
+              <span className="row">
+                <span className="appIcon">
+                  <Icon name="phone" size={22} />
+                </span>
+                IoT device diagnostics app
+              </span>
+              <span className="mono">Independent project</span>
+              <Icon name="plus" />
+            </summary>
+            <p>
+              I built a Flutter app to inspect a Raspberry Pi remotely. It connects over SSH, runs Python
+              scripts for CPU, memory, temperature and uptime, and lets me inspect sensor readings and
+              MySQL logs from a phone.
+            </p>
+          </details>
+        </section>
+        <Experience />
+        <section id="about" className="wrap split ruled">
+          <h2>About me</h2>
+          <div>
+            <p className="bio">
+              I’m PJ, a software engineer based in Taguig, Philippines. In more than seven years of
+              development, I’ve worked on everything from city tax maps to banking APIs.
+            </p>
+            <p>
+              One of my first big lessons came from refrigerated containers. A device still had to record
+              what happened when the network dropped. Today I bring that same question to banking
+              software: what should the system do when something goes wrong?
+            </p>
+            <dl>
+              {skills.map(([name, list]) => (
+                <div key={name}>
+                  <dt>{name}</dt>
+                  <dd>{list}</dd>
+                </div>
+              ))}
+            </dl>
+            <a className="try row" href={github} target="_blank" rel="noreferrer">
+              Explore my GitHub <Icon name="link" size={18} />
+            </a>
+          </div>
+        </section>
+      </main>
+      <Contact />
+      {story && <Studio initial={story} close={() => setStory(null)} />}
+    </div>
+  )
+}
