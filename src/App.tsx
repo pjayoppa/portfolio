@@ -3,12 +3,16 @@ import Icon from './Icon'
 import Stack, { type Story } from './Stack'
 import Studio from './Studio'
 import { BankArt, ContainerArt } from './Artwork'
+import Lab from './lab/Lab'
+import { sections, resumeUrl, type LabKey, type Navigate } from './lab/navigation'
+import Palette from './Palette'
+import { Journey, TechStack } from './Journey'
 import './App.css'
+import './career.css'
 
 const github = 'https://github.com/pjayoppa'
 const linkedin = 'https://www.linkedin.com/in/pj-abante-6b90571a2'
 const email = 'abante.peejay@gmail.com'
-const sections = ['Work', 'Experience', 'About', 'Contact']
 const roles = [
   {
     company: 'RCBC',
@@ -34,12 +38,6 @@ const roles = [
       'Valenzuela City Government — Improved map loading and tax report exports in the iGIS web app, then trained more than 20 city employees.',
     ],
   },
-]
-const skills = [
-  ['Backend', 'C# · .NET · ASP.NET Core · REST · SOAP'],
-  ['Data', 'SQL Server · MySQL · PostgreSQL · Oracle'],
-  ['Delivery', 'Git · GitLab CI/CD · IIS · Linux · Postman'],
-  ['Devices', 'Python · Raspberry Pi · Flutter · Dart · SSH'],
 ]
 function Clock() {
   const [now, setNow] = useState(new Date())
@@ -89,13 +87,19 @@ function ThemeToggle() {
   }
 
   return (
-    <button type="button" className="theme-toggle" aria-label={label} title={label} onClick={toggle}>
+    <button
+      type="button"
+      className="theme-toggle"
+      aria-label={label}
+      title={label}
+      onClick={toggle}
+    >
       <Icon name={violet ? 'sun' : 'moon'} size={19} />
     </button>
   )
 }
 
-function Header() {
+function Header({ find }: { find: () => void }) {
   const [menu, setMenu] = useState(false)
   const [current, setCurrent] = useState('')
   useEffect(() => {
@@ -156,16 +160,35 @@ function Header() {
         </nav>
         <div className="header-tools row">
           <Socials />
+          <button
+            className="quick-find row"
+            aria-label="Open command palette"
+            title="Search the portfolio (Ctrl or ⌘ + K)"
+            aria-haspopup="dialog"
+            aria-keyshortcuts="Control+k Meta+k"
+            onClick={() => {
+              setMenu(false)
+              find()
+            }}
+          >
+            <Icon name="search" size={17} />
+            <kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'}</kbd>
+          </button>
           <ThemeToggle />
         </div>
       </div>
     </header>
   )
 }
-function Experience() {
+function Experience({ navigate }: { navigate: Navigate }) {
   return (
     <section id="experience" className="wrap split ruled">
-      <h2>Experience</h2>
+      <div className="experience-aside">
+        <h2>Experience</h2>
+        <a href={resumeUrl} className="try row" download>
+          Download résumé <Icon name="file" size={17} />
+        </a>
+      </div>
       <div>
         {roles.map((r, i) => (
           <article className="job" key={r.company}>
@@ -196,6 +219,7 @@ function Experience() {
             </details>
           </article>
         ))}
+        <Journey navigate={navigate} />
       </div>
     </section>
   )
@@ -247,18 +271,51 @@ function Contact() {
 }
 export default function App() {
   const [story, setStory] = useState<Story | null>(null)
+  const [lab, setLab] = useState<LabKey>('incident')
+  const [finder, setFinder] = useState(false)
+  useEffect(() => {
+    function onShortcut(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !e.altKey) {
+        e.preventDefault()
+        if (!story) setFinder((open) => !open)
+      }
+    }
+    window.addEventListener('keydown', onShortcut)
+    return () => window.removeEventListener('keydown', onShortcut)
+  }, [story])
+  const navigate: Navigate = (to) => {
+    if ('story' in to) {
+      setStory(to.story)
+      return
+    }
+    if ('resume' in to) {
+      document.querySelector<HTMLAnchorElement>('a[download]')?.click()
+      return
+    }
+    if ('lab' in to) setLab(to.lab)
+    const target = document.getElementById('lab' in to ? 'lab' : to.section)
+    if (target) {
+      target.tabIndex = -1
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ block: 'start' })
+    }
+  }
   return (
     <div id="top">
       <a className="skip" href="#work">
         Skip to work
       </a>
-      <Header />
+      <Header find={() => setFinder(true)} />
       <main>
         <section className="hero wrap">
           <div className="opening">
             <div className="location row mono">
-              <span className="beacon" />
-              Taguig, PH <i /> <Clock />
+              <a href="#contact" className="availability row">
+                <span className="beacon" />
+                Open to opportunities
+              </a>
+              <i />
+              Taguig, PH <Clock />
             </div>
             <h1>
               Backend
@@ -273,8 +330,8 @@ export default function App() {
               <a className="btn" href="#work">
                 Explore work <Icon name="down" size={18} />
               </a>
-              <a className="btn outline" href="#contact">
-                Contact me <Icon name="mail" size={18} />
+              <a className="btn outline" href={resumeUrl} download>
+                Résumé <Icon name="file" size={18} />
               </a>
             </div>
           </div>
@@ -352,7 +409,8 @@ export default function App() {
             </p>
           </details>
         </section>
-        <Experience />
+        <Lab current={lab} setCurrent={setLab} />
+        <Experience navigate={navigate} />
         <section id="about" className="wrap split ruled">
           <h2>About me</h2>
           <div>
@@ -363,16 +421,10 @@ export default function App() {
             <p>
               One of my first big lessons came from refrigerated containers. A device still had to
               record what happened when the network dropped. At RCBC, I ask a similar question. If a
-              payment goes through but the app times out, what happens when the customer tries again?
+              payment goes through but the app times out, what happens when the customer tries
+              again?
             </p>
-            <dl>
-              {skills.map(([name, list]) => (
-                <div key={name}>
-                  <dt>{name}</dt>
-                  <dd>{list}</dd>
-                </div>
-              ))}
-            </dl>
+            <TechStack navigate={navigate} />
             <a className="try row" href={github} target="_blank" rel="noreferrer">
               Explore my GitHub <Icon name="link" size={18} />
             </a>
@@ -380,6 +432,7 @@ export default function App() {
         </section>
       </main>
       <Contact />
+      {finder && <Palette close={() => setFinder(false)} navigate={navigate} />}
       {story && <Studio initial={story} close={() => setStory(null)} />}
     </div>
   )

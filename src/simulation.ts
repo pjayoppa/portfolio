@@ -1,13 +1,16 @@
 // A disposable browser-only key illustrates integrity. No real credentials or endpoints.
 export async function verifyExample(changed: boolean) {
+  return verifyMessage('card=4821', changed ? 'card=9035' : 'card=4821')
+}
+export async function verifyMessage(signed: string, delivered: string) {
   const encoder = new TextEncoder()
   const key = await crypto.subtle.generateKey({ name: 'HMAC', hash: 'SHA-256' }, false, [
     'sign',
     'verify',
   ])
-  const original = encoder.encode('card=4821')
+  const original = encoder.encode(signed)
   const signature = await crypto.subtle.sign('HMAC', key, original)
-  const received = changed ? encoder.encode('card=9035') : original
+  const received = encoder.encode(delivered)
   return crypto.subtle.verify('HMAC', key, signature, received)
 }
 type Reading = { id: number; value: number }

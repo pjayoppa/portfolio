@@ -2,6 +2,10 @@
 
 React, TypeScript and Vite. The banking and IoT simulations use fictional data and run in memory in the browser. They do not call a bank, Azure, a physical camera or a modem.
 
+## Portfolio v3
+
+Use the search button, Ctrl+K or Command+K to jump to a demo, a section or the one-page PDF. Arrow keys move the selection, Enter opens it and Escape closes the palette. Select a year in Experience to explore the timeline, or a technology in About to open a related project.
+
 ## Appearance
 
 The portfolio opens in dark violet. Use the sun or moon button in the header to switch between light and dark violet. If local storage is available, the browser remembers the choice under `pj-theme`. With storage disabled, the switch still works for the current page.
@@ -18,7 +22,7 @@ Open the localhost URL that Vite prints. The request security demo needs Web Cry
 ## Verification
 
     npm run lint
-    node --experimental-strip-types --test tests/simulation.test.mjs
+    node --experimental-strip-types --test tests/simulation.test.mjs tests/lab.test.mjs
     npm run build
     npm run preview
 
@@ -42,7 +46,21 @@ Vite outputs static files to dist/. No deployment configuration changes are need
 - Send a simulated restart SMS. Only the Pi restarts. Learn how the physical devices were assembled in Hardware.
 - Test keyboard navigation, Escape, reduced motion, small screens and the three diagram shortcuts.
 
+### Engineering lab
+
+Each activity has an expandable architecture diagram. Select a component for an explanation. Changing activities starts a fresh simulation.
+
+- **Incident response** — Inspect the event log, trace and SQL query plan. Try different fixes, then check the updated trace after recovery. All incident details are fictional.
+- **API playground** — Edit the JSON and choose Send or press Ctrl+Enter or Command+Enter. Try the same cash-in twice, submit incomplete loan data, compare dashboard samples, change a signed message or filter device readings. The paths are labels for local handlers. Requests stay in memory and resetting the session clears the ledger.
+- **Deployment map** — Select a country and device, then sample again. The totals reflect 12 units in Japan, 5 in Thailand and 3 in the Philippines. All device identifiers, connectivity states and readings are simulated. The country markers do not show device locations. The local map uses Natural Earth outlines from world-atlas 2.0.2. See [the license](public/world-atlas-LICENSE.txt).
+- **CI/CD pipeline** — Run a release, approve production after UAT and check the live version. In the failure scenario, roll back the unhealthy build. The example uses browser timers and never triggers a real pipeline.
+
 ## Editing guide
+
+- Update the availability link in src/App.tsx and the timeline, award and skill entries in src/Journey.tsx.
+- The résumé download uses public/PJ-Abante-Resume.pdf. Keep this copy appropriate for a public website. The timeline photo is public/team-award.webp.
+- src/Palette.tsx and src/lab/navigation.ts handle search, shortcuts and destinations.
+- src/lab/ contains the four activities, their local data models and their diagrams.
 
 - src/App.tsx and src/Stack.tsx contain the portfolio and diagram shortcuts.
 - src/Studio.tsx houses the dialog, request security and dashboard demos.
